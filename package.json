@@ -1,0 +1,17 @@
+{
+  "name": "elijaharenas-blog",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal blog of Eli Arenas — travel, lifestyle, the human side of building a holding company",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "astro": "^6.4.4"
+  }
+}

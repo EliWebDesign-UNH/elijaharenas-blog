@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects
+# Format: source -> destination [status]
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+/feed        /rss.xml       301
+/blog        /posts         301

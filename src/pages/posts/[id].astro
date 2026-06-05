@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const sorted = posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  return sorted.map((post, idx) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prev: sorted[idx + 1] ?? null,  // older post
+      next: sorted[idx - 1] ?? null,  // newer post
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={post.data.coverImage}
+>
+  <article class="post-page">
+    <header class="post-header">
+      <div class="post-page-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {post.data.category && <span>{post.data.category}</span>}
+        {post.data.location && <span>📍 {post.data.location}</span>}
+      </div>
+      <h1 class="post-page-title">{post.data.title}</h1>
+    </header>
+
+    {post.data.coverImage && (
+      <div class="post-cover">
+        <img src={post.data.coverImage} alt={post.data.title}>
+      </div>
+    )}
+
+    <div class="prose post-body">
+      <Content />
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      {prev ? (
+        <a href={`/posts/${prev.id}/`} class="post-nav-link">
+          <span class="post-nav-label">← Older</span>
+          <span class="post-nav-title">{prev.data.title}</span>
+        </a>
+      ) : <span></span>}
+      {next ? (
+        <a href={`/posts/${next.id}/`} class="post-nav-link next">
+          <span class="post-nav-label">Newer →</span>
+          <span class="post-nav-title">{next.data.title}</span>
+        </a>
+      ) : <span></span>}
+    </nav>
+  </article>
+</BaseLayout>

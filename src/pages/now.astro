@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// "Now" page — what I'm focused on this season.
+// Pattern from Derek Sivers: a snapshot of your life, not your whole life.
+const nowUpdated = new Date().toISOString().split('T')[0];
+---
+<BaseLayout title="Now" description="What Eli is doing now — the current season, not a permanent bio.">
+  <section class="page-head">
+    <p class="page-eyebrow">Now · Last updated {nowUpdated}</p>
+    <h1 class="page-title">What I'm doing now.</h1>
+    <p class="page-lede">A snapshot of the current season, not a permanent bio. <a href="https://nownownow.com/about" style="font-style: normal;">(Why?)</a></p>
+  </section>
+
+  <div class="prose">
+    <p><em>Placeholder — Eli is going to fill this in with what he's actually focused on right now. The Now page is meant to be updated whenever the season changes, not as a static bio.</em></p>
+
+    <div class="now-grid">
+      <div class="now-item">
+        <div class="now-item-label">Living in</div>
+        <div class="now-item-content">Albuquerque, New Mexico</div>
+      </div>
+      <div class="now-item">
+        <div class="now-item-label">Building</div>
+        <div class="now-item-content">Unified Network Holdings + Zia Connections</div>
+      </div>
+      <div class="now-item">
+        <div class="now-item-label">Studying</div>
+        <div class="now-item-content">Communication at NMSU</div>
+      </div>
+      <div class="now-item">
+        <div class="now-item-label">Reading</div>
+        <div class="now-item-content">Whatever I last picked up</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 32px;">The Now page is intentionally short. It changes. Check back.</p>
+  </div>
+</BaseLayout>

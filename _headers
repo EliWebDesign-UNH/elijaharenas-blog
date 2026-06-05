@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.framer.com/schema/2024-01-01.json",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "headers": {
+    "/*.css": {
+      "Cache-Control": "public, max-age=31536000, immutable"
+    },
+    "/*.js": {
+      "Cache-Control": "public, max-age=31536000, immutable"
+    },
+    "/*.svg": {
+      "Cache-Control": "public, max-age=31536000, immutable"
+    },
+    "/*": {
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "/posts/*": {
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "Pragma": "no-cache"
+    },
+    "/rss.xml": {
+      "Cache-Control": "public, max-age=3600"
+    }
+  },
+  "redirects": {
+    "/feed": {
+      "to": "/rss.xml",
+      "status": 301
+    },
+    "/blog": {
+      "to": "/posts",
+      "status": 301
+    }
+  }
+}

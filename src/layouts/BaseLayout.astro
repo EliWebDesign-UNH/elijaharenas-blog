@@ -1,0 +1,81 @@
+---
+// BaseLayout — shared by every page on the site.
+// Sets up <head>, nav, footer, and the global stylesheet.
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  pathname?: string;
+  ogImage?: string;
+}
+
+const { title, description = "Personal site of Eli Arenas — travel, lifestyle, the human side of building a holding company.", pathname = Astro.url.pathname, ogImage } = Astro.props;
+
+const fullTitle = pathname === '/' ? title : `${title} — elijaharenas.blog`;
+const canonical = new URL(pathname, Astro.site).toString();
+const isActive = (p: string) => pathname === p || (p !== '/' && pathname.startsWith(p));
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" type="application/rss+xml" title="elijaharenas.blog" href="/rss.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="elijaharenas.blog">
+  {ogImage && <meta property="og:image" content={ogImage}>}
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  {ogImage && <meta name="twitter:image" content={ogImage}>}
+
+  <!-- Fonts (preconnect for performance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap-wide" style="display: flex; align-items: baseline; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 16px;">
+      <a href="/" class="brand">elijaharenas.blog</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/" class:list={[{ 'is-active': pathname === '/' }]}>Home</a>
+        <a href="/posts" class:list={[{ 'is-active': isActive('/posts') }]}>Posts</a>
+        <a href="/now" class:list={[{ 'is-active': isActive('/now') }]}>Now</a>
+        <a href="/about" class:list={[{ 'is-active': isActive('/about') }]}>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap-wide" style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px; width: 100%;">
+      <div>© {new Date().getFullYear()} Eli Arenas</div>
+      <div>
+        <a href="https://unifiednetworkholdings.com">UNH</a>
+        &nbsp;·&nbsp;
+        <a href="https://ziaconnections.com">Zia Connections</a>
+        &nbsp;·&nbsp;
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

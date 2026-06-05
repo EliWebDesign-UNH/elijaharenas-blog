@@ -1,0 +1,16 @@
+# Build artifacts
+dist/
+.astro/
+node_modules/
+
+# Editor / OS
+.DS_Store
+*.log
+
+# Env
+.env
+.env.local
+
+# Backup
+*.bak
+*.tmp

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+<BaseLayout title="Eli Arenas — Personal Site" pathname="/">
+  <section class="hero">
+    <p class="hero-greeting">Hey, I'm</p>
+    <h1 class="hero-name">Eli Arenas.</h1>
+    <p class="hero-tagline">I run a small holding company in Albuquerque, take photos of places I've never been, and write about the parts of building a life that don't fit on LinkedIn.</p>
+    <div class="hero-meta">
+      <span>Albuquerque, NM</span>
+      <a href="/now">What I'm doing now</a>
+      <a href="/posts">Read the posts →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Latest posts</h2>
+      <a href="/posts" class="section-link">All posts →</a>
+    </div>
+    {posts.length === 0 ? (
+      <p style="color: var(--text-soft); font-style: italic;">No posts yet. The first one is coming soon.</p>
+    ) : (
+      <ul class="posts">
+        {posts.map(post => (
+          <li>
+            <a href={`/posts/${post.id}/`} class="post-link">
+              <div class="post-date">{formatDate(post.data.pubDate)}</div>
+              <div class="post-body">
+                <h3 class="post-title">{post.data.title}</h3>
+                <p class="post-desc">{post.data.description}</p>
+                <div class="post-meta">
+                  {post.data.category && <span>{post.data.category}</span>}
+                  {post.data.location && <span>📍 {post.data.location}</span>}
+                </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">About</h2>
+      <a href="/about" class="section-link">More →</a>
+    </div>
+    <div class="about-short">
+      <div class="about-text">
+        <p>I'm Eli. By day I run Unified Network Holdings, a small family holding company. By night I read too much, travel when I can, and try to figure out what kind of adult I want to be.</p>
+        <p>This is the site for the second half of that sentence.</p>
+      </div>
+      <div class="about-photo" aria-hidden="true">E</div>
+    </div>
+  </section>
+</BaseLayout>
